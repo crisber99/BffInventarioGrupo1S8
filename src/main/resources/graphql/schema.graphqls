@@ -1,0 +1,54 @@
+schema {
+    query: Query
+    mutation: Mutation
+}
+
+type Producto {
+    id: ID
+    nombre: String
+    descripcion: String
+    precio: Float
+    stock: Int
+    idBodega: ID
+}
+
+input ProductoInput {
+    nombre: String!
+    descripcion: String
+    precio: Float!
+    stock: Int
+    idBodega: ID
+}
+
+type Bodega {
+    id: ID
+    nombre: String
+    direccion: String
+    capacidad: Int
+}
+
+input BodegaInput {
+    nombre: String!
+    direccion: String
+    capacidad: Int
+}
+
+type Query {
+    productos: [Producto]
+    productoById(id: ID!): Producto
+
+    bodegas: [Bodega]
+    bodegaById(id: ID!): Bodega
+}
+
+type Mutation {
+    # Productos
+    createProducto(producto: ProductoInput!): Producto
+    updateProducto(id: ID!, producto: ProductoInput!): Producto
+    deleteProducto(id: ID!): ID
+
+    # Bodegas
+    createBodega(bodega: BodegaInput!): Bodega
+    updateBodega(id: ID!, bodega: BodegaInput!): Bodega
+    deleteBodega(id: ID!): ID
+}
